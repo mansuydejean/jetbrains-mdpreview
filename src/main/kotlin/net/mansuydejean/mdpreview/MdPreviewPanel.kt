@@ -58,7 +58,7 @@ class MdPreviewPanel(
     private val props = PropertiesComponent.getInstance()
     private val renderer = MarkdownRenderer()
     private val view: PreviewView =
-        if (JBCefApp.isSupported()) JcefPreviewView(this, ::onLinkClicked)
+        if (isJcefAvailable()) JcefPreviewView(this, ::onLinkClicked)
         else SwingPreviewView(::onLinkClicked).also { com.intellij.openapi.util.Disposer.register(this, it) }
 
     private val tocRoot = DefaultMutableTreeNode()
@@ -328,6 +328,18 @@ class MdPreviewPanel(
 
         fun isMarkdown(file: VirtualFile): Boolean =
             !file.isDirectory && file.extension?.lowercase() in MD_EXTENSIONS
+
+        /**
+         * JCEF (Chromium) utilisable ? Dans les IDE 2026.3, JCEF est un module à part
+         * (com.intellij.modules.jcef, dépendance optionnelle dans plugin.xml) : s'il est absent
+         * ou désactivé, ses classes sont introuvables et on se rabat sur l'aperçu Swing.
+         */
+        private fun isJcefAvailable(): Boolean =
+            try {
+                JBCefApp.isSupported()
+            } catch (e: LinkageError) {
+                false
+            }
 
         private fun msg(key: String): String = MdPreviewBundle.message(key)
 

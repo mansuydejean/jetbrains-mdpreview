@@ -1,0 +1,3 @@
+<!-- Chargé seulement si le module JCEF est présent (IDE 2026.3+) : la dépendance déclarée dans
+     plugin.xml suffit à rendre les classes JCEF visibles par le plugin, rien d'autre à déclarer. -->
+<idea-plugin/>

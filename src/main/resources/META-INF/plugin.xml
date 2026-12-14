@@ -34,6 +34,12 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <h3>1.0.1</h3>
+    <ul>
+      <li>Fixed: the tool window failed to open in 2026.3 IDEs (PhpStorm, IntelliJ IDEA…) where the embedded browser (JCEF) is a separate module</li>
+      <li>Falls back to the basic Swing preview when the embedded browser is not available</li>
+    </ul>
+
     <h3>1.0.0</h3>
     <ul>
       <li>First release</li>
@@ -46,6 +52,9 @@
     ]]></change-notes>
 
     <depends>com.intellij.modules.platform</depends>
+    <!-- JCEF (aperçu Chromium) : dans le socle en 2024.2, module à part en 2026.3.
+         Optionnel pour rester compatible avec 2024.2 ; repli Swing si absent. -->
+    <depends optional="true" config-file="mdpreview-withJcef.xml">com.intellij.modules.jcef</depends>
 
     <extensions defaultExtensionNs="com.intellij">
         <toolWindow id="MD Preview"

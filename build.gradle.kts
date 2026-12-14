@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "net.mansuydejean"
-version = "1.0.0"
+version = "1.0.1"
 
 repositories {
     mavenCentral()
@@ -73,4 +73,16 @@ intellijPlatform {
     }
 
     buildSearchableOptions = false
+}
+
+// ./gradlew runPhpStorm : lance un PhpStorm récent avec le plugin. verifyPlugin ne contrôle que la
+// présence des classes dans l'IDE, pas leur visibilité depuis le plugin (cf. module JCEF en 2026.3) :
+// tester aussi dans un vrai IDE récent.
+intellijPlatformTesting {
+    runIde {
+        register("runPhpStorm") {
+            type = IntelliJPlatformType.PhpStorm
+            version = "2026.3.1"
+        }
+    }
 }
