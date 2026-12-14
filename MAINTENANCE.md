@@ -60,6 +60,8 @@ Points à vérifier à chaque fois :
 - le sommaire : un clic fait défiler jusqu'à la section
 - les onglets : onglet d'aperçu qui suit l'éditeur, onglets épinglés, croix
 - les boutons : cible (vue Projet), ouvrir dans l'éditeur, rafraîchir
+- la recherche : loupe et Ctrl+F / ⌘F (focus dans l'aperçu), compteur, Entrée / Maj+Entrée / F3, options,
+  filtre, Échap ; le surlignage suit la frappe dans l'éditeur
 - l'interface est en français (et en anglais si la langue du système est l'anglais)
 
 ### 4. Commiter, taguer, pousser

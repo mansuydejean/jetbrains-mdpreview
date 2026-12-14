@@ -36,5 +36,8 @@ tr:nth-child(2n) { background: var(--stripe); }
 
 .mdp-empty { color: var(--muted); text-align: center; margin-top: 4em; }
 
+mark.mdp-find { background: var(--find-bg); color: inherit; border-radius: 2px; }
+mark.mdp-find.mdp-find-current { background: var(--find-current-bg); color: var(--find-current-fg); box-shadow: 0 0 0 1px var(--muted); }
+
 @keyframes mdp-flash { from { background: var(--code-bg); } to { background: transparent; } }
 .mdp-flash { animation: mdp-flash 1.2s ease-out; }

@@ -16,6 +16,8 @@
       <li><b>Preview only</b>: a clean, read-only rendering that follows your IDE theme (light / dark) and editor font</li>
       <li><b>Table of contents</b>: a tree of the document headings; click a heading to jump to its section</li>
       <li><b>Several files at once</b>: one tab per file, plus a preview tab that follows the Markdown file active in the editor</li>
+      <li><b>Find in preview</b> (magnifier button or the IDE <i>Find</i> shortcut, Ctrl+F / &#8984;F): occurrence counter,
+          previous / next, Match Case, Words, Regex, and a filter to search only in headings, code, tables or links</li>
       <li><b>Pin a tab</b> to keep it, <b>close</b> it with the tab cross</li>
       <li><b>Live update</b> while you type, including unsaved changes</li>
       <li><b>Select in Project View</b>: locate the displayed file in the project tree</li>
@@ -34,6 +36,12 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <h3>1.1.0</h3>
+    <ul>
+      <li>Added: find in preview (magnifier button or the IDE Find shortcut), with occurrence counter, previous / next,
+          Match Case, Words, Regex, search scope filter (headings, code, except code, tables, links) and history</li>
+    </ul>
+
     <h3>1.0.1</h3>
     <ul>
       <li>Fixed: the tool window failed to open in 2026.3 IDEs (PhpStorm, IntelliJ IDEA…) where the embedded browser (JCEF) is a separate module</li>

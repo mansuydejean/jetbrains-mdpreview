@@ -24,6 +24,10 @@ Procédure de version et aide-mémoire : [MAINTENANCE.md](MAINTENANCE.md).
   - **Garder l'onglet** : épingle l'onglet d'aperçu
   - **Ouvrir un fichier Markdown…** : ouvre un fichier dans un nouvel onglet
   - **Ouvrir dans l'éditeur**, **Afficher dans la vue Projet** (cible), **Rafraîchir**
+- **Recherche** (loupe ou raccourci Rechercher de l'IDE, Ctrl+F / ⌘F) : barre comme celle de l'éditeur,
+  avec compteur d'occurrences (« 3/12 »), précédent / suivant (Entrée, Maj+Entrée, F3 / ⌘G),
+  Respecter la casse, Mots entiers, Expression régulière, filtre (partout, titres, code, hors code, tableaux, liens),
+  historique ; préremplie avec le texte sélectionné, Échap pour fermer
 - Croix sur l'onglet : ferme l'onglet (le dernier est seulement vidé)
 - Mise à jour en direct pendant la frappe (y compris modifications non sauvegardées)
 - GFM : tableaux, ~~barré~~, listes de tâches, liens automatiques ; front matter YAML masqué
@@ -103,9 +107,10 @@ Signature (recommandée, facultative) : générer une clé et un certificat
 |---|---|
 | `MdPreviewToolWindowFactory.kt` | Factory du tool window ; `MdPreviewService` (onglets, suivi de l'éditeur) ; action de menu contextuel |
 | `MdPreviewPanel.kt` | Panneau d'un onglet : barre d'outils, splitter sommaire/aperçu, écoute document/VFS/thème |
+| `PreviewFindBar.kt`, `PreviewFind.kt` | Barre de recherche (composants publics de la plateforme) ; options et résultat de recherche |
 | `MdPreviewBundle.kt` | Textes traduits (`messages/MdPreviewBundle*.properties`) |
 | `MarkdownRenderer.kt` | Markdown → HTML (commonmark-java) + extraction du sommaire avec ancres uniques |
-| `JcefPreviewView.kt` | Aperçu Chromium ; mises à jour via JS (préserve le défilement) ; liens via `JBCefJSQuery` |
+| `JcefPreviewView.kt` | Aperçu Chromium ; mises à jour via JS (préserve le défilement) ; liens et recherche via `JBCefJSQuery` |
 | `SwingPreviewView.kt` | Repli `JEditorPane` |
 | `PreviewTheme.kt`, `preview.css` | Style |
 | `META-INF/pluginIcon*.svg` | Icône du plugin (Marketplace, liste des plugins de l'IDE) |

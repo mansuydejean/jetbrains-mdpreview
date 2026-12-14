@@ -26,6 +26,18 @@ interface PreviewView : Disposable {
     /** Recharge entièrement (changement de thème). */
     fun reload()
 
+    /**
+     * Surligne les occurrences de [options] (null : efface la recherche). La recherche reste active :
+     * elle est relancée à chaque mise à jour du contenu. Résultat via [PreviewListener.findResult].
+     */
+    fun find(options: FindOptions?)
+
+    /** Passe à l'occurrence suivante ou précédente (en bouclant) et la fait défiler à l'écran. */
+    fun findNext(forward: Boolean)
+
+    /** Texte sélectionné dans l'aperçu (éventuellement en différé). */
+    fun requestSelection(callback: (String) -> Unit)
+
     companion object {
         internal fun loadCss(): String =
             PreviewView::class.java.getResource("/mdpreview/preview.css")?.readText().orEmpty()

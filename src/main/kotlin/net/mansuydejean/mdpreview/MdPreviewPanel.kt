@@ -9,6 +9,10 @@ import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.DefaultActionGroup
+import com.intellij.openapi.actionSystem.IdeActions
+import com.intellij.openapi.wm.IdeFocusManager
+import java.awt.BorderLayout
+import javax.swing.JPanel
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.editor.EditorFactory
 import com.intellij.openapi.editor.colors.EditorColorsListener
@@ -57,9 +61,19 @@ class MdPreviewPanel(
 
     private val props = PropertiesComponent.getInstance()
     private val renderer = MarkdownRenderer()
+    private val previewListener = object : PreviewListener {
+        override fun linkClicked(href: String) = onLinkClicked(href)
+        override fun findResult(result: FindResult) { findBar?.onResult(result) }
+        override fun findRequested(selection: String) = openFind(selection)
+        override fun findCloseRequested() { findBar?.close() }
+    }
     private val view: PreviewView =
-        if (isJcefAvailable()) JcefPreviewView(this, ::onLinkClicked)
-        else SwingPreviewView(::onLinkClicked).also { com.intellij.openapi.util.Disposer.register(this, it) }
+        if (isJcefAvailable()) JcefPreviewView(this, previewListener)
+        else SwingPreviewView(previewListener).also { com.intellij.openapi.util.Disposer.register(this, it) }
+
+    /** Barre de recherche au-dessus de l'aperçu, créée à la première ouverture. */
+    private var findBar: PreviewFindBar? = null
+    private val previewArea = JPanel(BorderLayout()).apply { add(view.component, BorderLayout.CENTER) }
 
     private val tocRoot = DefaultMutableTreeNode()
     private val tocModel = DefaultTreeModel(tocRoot)
@@ -94,10 +108,15 @@ class MdPreviewPanel(
         }
 
     init {
-        splitter.secondComponent = view.component
+        splitter.secondComponent = previewArea
         applyTocVisibility()
         setContent(splitter)
         setToolbar(createToolbar())
+
+        // Raccourci « Rechercher » de l'IDE (Ctrl+F / ⌘F) dans tout le panneau
+        object : DumbAwareAction() {
+            override fun actionPerformed(e: AnActionEvent) = openFind()
+        }.registerCustomShortcutSet(ActionManager.getInstance().getAction(IdeActions.ACTION_FIND).shortcutSet, this)
 
         tocTree.addTreeSelectionListener {
             if (rebuildingToc) return@addTreeSelectionListener
@@ -119,6 +138,30 @@ class MdPreviewPanel(
     }
 
     override fun dispose() = Unit
+
+    // --------------------------------------------------------------- find
+
+    /**
+     * Ouvre la barre de recherche (ou y replace le focus).
+     * @param selection texte sélectionné dans l'aperçu ; null : le demander à la vue
+     */
+    private fun openFind(selection: String? = null) {
+        val bar = findBar ?: PreviewFindBar(view, this) {
+            IdeFocusManager.getInstance(project).requestFocus(view.component, true)
+        }.also {
+            findBar = it
+            previewArea.add(it.component, BorderLayout.NORTH)
+        }
+        bar.open(selection)
+        previewArea.revalidate()
+        previewArea.repaint()
+        if (selection == null) view.requestSelection { if (bar.isOpen && it.isNotBlank()) bar.open(it) }
+    }
+
+    private fun closeFind() {
+        findBar?.close()
+        previewArea.revalidate()
+    }
 
     // ------------------------------------------------------------ rendering
 
@@ -271,6 +314,14 @@ class MdPreviewPanel(
                     applyTocVisibility()
                 }
                 override fun getActionUpdateThread() = ActionUpdateThread.EDT
+            })
+            add(object : DumbAwareToggleAction(msg("toolbar.find.text"), msg("toolbar.find.description"), AllIcons.Actions.Find) {
+                override fun isSelected(e: AnActionEvent) = findBar?.isOpen == true
+                override fun setSelected(e: AnActionEvent, state: Boolean) { if (state) openFind() else closeFind() }
+                override fun getActionUpdateThread() = ActionUpdateThread.EDT
+            }.apply {
+                // affiche le raccourci de l'IDE dans l'infobulle
+                copyShortcutFrom(ActionManager.getInstance().getAction(IdeActions.ACTION_FIND))
             })
             addSeparator()
             add(object : DumbAwareToggleAction(msg("toolbar.follow.text"), msg("toolbar.follow.description"), AllIcons.General.AutoscrollFromSource) {
