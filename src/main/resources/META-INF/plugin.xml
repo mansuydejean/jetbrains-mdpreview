@@ -2,7 +2,7 @@
     <!-- Identifiant définitif : ne plus le changer une fois publié sur le Marketplace -->
     <id>net.mansuydejean.mdpreview</id>
     <name>Markdown Preview Window</name>
-    <vendor email="mansuy.dejean@gmail.com">Mansuy Dejean</vendor>
+    <vendor email="mansuy.dejean@gmail.com" url="https://github.com/mansuydejean/jetbrains-mdpreview">Mansuy Dejean</vendor>
 
     <!-- Texte de la page Marketplace : en anglais (règle du Marketplace) -->
     <description><![CDATA[

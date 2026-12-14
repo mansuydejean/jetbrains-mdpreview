@@ -100,3 +100,10 @@ Signature (recommandée, facultative) : générer une clé et un certificat
 | `SwingPreviewView.kt` | Repli `JEditorPane` |
 | `PreviewTheme.kt`, `preview.css` | Style |
 | `META-INF/pluginIcon*.svg` | Icône du plugin (Marketplace, liste des plugins de l'IDE) |
+
+## Licence
+
+[MIT](LICENSE) © 2026 Mansuy Dejean.
+
+Le plugin embarque [commonmark-java](https://github.com/commonmark/commonmark-java) (licence BSD 2-Clause,
+fichier de licence inclus dans ses jars).
