@@ -1,9 +1,18 @@
 # Markdown Preview Window
 
+[![Version](https://img.shields.io/jetbrains/plugin/v/37344.svg)](https://plugins.jetbrains.com/plugin/37344-markdown-preview-window)
+[![Téléchargements](https://img.shields.io/jetbrains/plugin/d/37344.svg)](https://plugins.jetbrains.com/plugin/37344-markdown-preview-window)
+[![Note](https://img.shields.io/jetbrains/plugin/r/rating/37344.svg)](https://plugins.jetbrains.com/plugin/37344-markdown-preview-window/reviews)
+[![Licence](https://img.shields.io/github/license/mansuydejean/jetbrains-mdpreview.svg)](LICENSE)
+
 Plugin pour les IDE JetBrains (IntelliJ, PhpStorm, WebStorm…, 2024.2+) qui affiche les fichiers
 Markdown dans un **tool window dédié**, en **aperçu uniquement**, avec un **sommaire** cliquable.
 
+**Installation** : dans l'IDE, *Settings → Plugins → Marketplace* → rechercher « Markdown Preview Window »,
+ou depuis la [page du plugin](https://plugins.jetbrains.com/plugin/37344-markdown-preview-window).
+
 Identifiant Marketplace : `net.mansuydejean.mdpreview` (définitif, ne plus le changer).
+Procédure de version et aide-mémoire : [MAINTENANCE.md](MAINTENANCE.md).
 
 ## Fonctionnalités
 
