@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <!-- Page : colonne sommaire à gauche, texte rendu à droite -->
+  <rect x="3" y="5" width="34" height="30" rx="4" fill="#25324D" stroke="#548AF7" stroke-width="2"/>
+  <path d="M14 6v28" stroke="#548AF7" stroke-width="1.5" opacity="0.45"/>
+  <!-- Sommaire -->
+  <circle cx="8.5" cy="12" r="1.6" fill="#548AF7"/>
+  <circle cx="8.5" cy="18" r="1.6" fill="#548AF7"/>
+  <circle cx="8.5" cy="24" r="1.6" fill="#548AF7"/>
+  <!-- Aperçu : un titre et des lignes de texte -->
+  <rect x="18" y="10" width="14" height="3.5" rx="1.75" fill="#548AF7"/>
+  <rect x="18" y="17" width="15" height="2" rx="1" fill="#CED0D6"/>
+  <rect x="18" y="21.5" width="11" height="2" rx="1" fill="#CED0D6"/>
+  <rect x="18" y="26" width="13" height="2" rx="1" fill="#CED0D6"/>
+</svg>

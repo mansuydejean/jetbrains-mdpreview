@@ -1,0 +1,71 @@
+<idea-plugin>
+    <!-- Identifiant définitif : ne plus le changer une fois publié sur le Marketplace -->
+    <id>net.mansuydejean.mdpreview</id>
+    <name>Markdown Preview Window</name>
+    <vendor email="mansuy.dejean@gmail.com">Mansuy Dejean</vendor>
+
+    <!-- Texte de la page Marketplace : en anglais (règle du Marketplace) -->
+    <description><![CDATA[
+    <p>Read Markdown files in a dedicated <b>MD Preview</b> tool window: rendered preview only,
+    no source, no split editor &mdash; with a clickable <b>table of contents</b> you can show on demand.</p>
+
+    <p>Keep your documentation, README or specs open next to your code while you work in the editor.</p>
+
+    <h3>Features</h3>
+    <ul>
+      <li><b>Preview only</b>: a clean, read-only rendering that follows your IDE theme (light / dark) and editor font</li>
+      <li><b>Table of contents</b>: a tree of the document headings; click a heading to jump to its section</li>
+      <li><b>Several files at once</b>: one tab per file, plus a preview tab that follows the Markdown file active in the editor</li>
+      <li><b>Pin a tab</b> to keep it, <b>close</b> it with the tab cross</li>
+      <li><b>Live update</b> while you type, including unsaved changes</li>
+      <li><b>Select in Project View</b>: locate the displayed file in the project tree</li>
+      <li><b>GitHub Flavored Markdown</b>: tables, strikethrough, task lists, autolinks; YAML front matter hidden</li>
+      <li><b>Links</b>: web links open in the browser, links to other <code>.md</code> files open in the preview, other files open in the editor</li>
+      <li>Relative images are displayed</li>
+    </ul>
+
+    <h3>Usage</h3>
+    <ul>
+      <li>Open the <b>MD Preview</b> tool window (right side bar), or</li>
+      <li>right-click a <code>.md</code> file (Project view, editor tab or editor) &rarr; <b>Open in MD Preview</b></li>
+    </ul>
+
+    <p>The user interface is available in English and French (based on the IDE language pack, or the operating system language).</p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <h3>1.0.0</h3>
+    <ul>
+      <li>First release</li>
+      <li>Preview-only Markdown tool window with clickable table of contents</li>
+      <li>Multiple tabs: pinned tabs and a preview tab that follows the editor</li>
+      <li>Live update, theme-aware rendering, GitHub Flavored Markdown</li>
+      <li>Select in Project View, Open in Editor, Open Markdown File actions</li>
+      <li>English and French user interface</li>
+    </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="MD Preview"
+                    anchor="right"
+                    secondary="false"
+                    icon="/icons/mdPreview.svg"
+                    factoryClass="net.mansuydejean.mdpreview.MdPreviewToolWindowFactory"
+                    canCloseContents="true"/>
+    </extensions>
+
+    <actions>
+        <!-- Texte de repli : le libellé affiché est traduit dans OpenInMdPreviewAction.update() -->
+        <action id="MdPreview.OpenInToolWindow"
+                class="net.mansuydejean.mdpreview.OpenInMdPreviewAction"
+                text="Open in MD Preview"
+                description="Show this Markdown file in the MD Preview tool window"
+                icon="/icons/mdPreview.svg">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorTabPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
